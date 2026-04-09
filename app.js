@@ -1,3 +1,4 @@
+require('dotenv').config()
 const express = require('express')
 const app = express()
 
@@ -49,7 +50,7 @@ const bodyParser = require('body-parser')
 // })
 
 
-mongoose.connect('mongodb+srv://dishant:dishant123@myapp.lneruk9.mongodb.net/?appName=MYAPP')
+mongoose.connect(process.env.MONGODB_URL)
 .then(()=>{
     console.log('connected with database')
 })
@@ -61,7 +62,7 @@ mongoose.connect('mongodb+srv://dishant:dishant123@myapp.lneruk9.mongodb.net/?ap
 
 // const connectwithDatabase = async()=>{
 //     try{
-//         await mongoose.connect('mongodb+srv://dishant:dishant123@myapp.lneruk9.mongodb.net/?appName=MYAPP')
+//         await mongoose.connect('')
 //         console.log('connected with database')
 //     }
 //     catch(err)
