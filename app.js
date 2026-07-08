@@ -1,5 +1,6 @@
 require('dotenv').config();
 const express = require('express')
+const cors = require("cors");
 const app = express()
 const userRoute = require('./Routes/user')
 const contactRoute = require('./Routes/contact')
@@ -32,6 +33,7 @@ app.use(fileUpload({
     tempFileDir:'/tmp/'
 }))
 
+app.use(cors())
 app.use('/user',userRoute)
 app.use('/contact',contactRoute)
 
