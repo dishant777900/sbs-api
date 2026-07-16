@@ -294,6 +294,51 @@ Router.get('/count/:gender',async(req,res)=>{
     }
 })
 
+Router.get('/dashboard',async(req,res)=>{
+    try
+    {
+        const token = req.headers.authorization.split(" ")[1]
+        const tokenData = await jwt.verify(token,process.env.SEC_KEY)
+
+        const userId=token.userId
+
+        const totalContact=await Contact.countDocuments({userId})
+
+        const maleContact=await Contact.countDocuments({
+            userId,
+            gender:"Male"
+        })
+
+        const femaleContact = await Contact.countDocuments({
+            userId,
+            gender:"Female"
+        })
+
+        const recentContact = await Contact.find({userId})
+        .select("_id fullName phone email gender imageUrl")
+        .sort({ _id : -1})
+        .limit(5)
+
+        res.status(200).json({
+            success:true,
+            dashboard:{
+                totalContact,
+                maleContact,
+                femaleContact,
+                recentContact
+            }
+        })
+    }
+    catch(err)
+    {
+        console.log(err);
+        res.status(500).json({
+            success:false,
+            error:err.message
+        })
+    }
+})
+
 
 
 module.exports = Router
