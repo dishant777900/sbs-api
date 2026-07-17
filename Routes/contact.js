@@ -314,6 +314,11 @@ Router.get('/dashboard',async(req,res)=>{
             gender:"Female"
         })
 
+        const otherContact = await Contact.countDocuments({
+            userId,
+            gender:"Other"
+        })
+
         const recentContact = await Contact.find({userId})
         .select("_id fullName phone email gender imageUrl")
         .sort({ _id : -1})
@@ -325,6 +330,7 @@ Router.get('/dashboard',async(req,res)=>{
                 totalContact,
                 maleContact,
                 femaleContact,
+                otherContact,
                 recentContact
             }
         })
