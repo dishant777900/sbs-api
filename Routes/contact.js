@@ -300,7 +300,7 @@ Router.get('/dashboard',async(req,res)=>{
         const token = req.headers.authorization.split(" ")[1]
         const tokenData = await jwt.verify(token,process.env.SEC_KEY)
 
-        const userId=token.userId
+        const userId=tokenData.userId
 
         const totalContact=await Contact.countDocuments({userId})
 
